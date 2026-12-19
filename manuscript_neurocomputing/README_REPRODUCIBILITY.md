@@ -3,8 +3,9 @@
 **Manuscript:** *Timestamp Ties in Neural Sequential Recommendation: Diagnosis and Exact-Invariance Remedies*  
 **Authors:** Chunjie Yan, Jingjing Fan\* (Hebei University of Architecture)  
 **Target Journal:** *Neurocomputing* (Elsevier)  
-**GitHub:** `https://github.com/chunjieyan/yanchunjie`  
-**Zenodo Concept DOI:** `https://doi.org/10.5281/zenodo.23879414`
+**GitHub:** `https://github.com/chunjieyan/yanchunjie` (`v3.0.0`)  
+**Zenodo Version 3.0.0 DOI:** `https://doi.org/10.5281/zenodo.25410074`  
+**Zenodo Concept DOI (all versions):** `https://doi.org/10.5281/zenodo.23879414`
 
 ---
 
@@ -85,7 +86,7 @@
 
 ---
 
-## 5. Zenodo Release v3.0.0 Note
+## 5. Zenodo Release v3.0.0
 
-Before final archival, tag GitHub release `v3.0.0` containing this updated repository (including all 28 `supplementary_data/*.csv` files, `table1_verification_log.txt`, `scripts/verify_table1_stats.py`, `README_REPRODUCIBILITY.md`, and `Supplementary_Material.pdf`) and update the Zenodo record metadata under concept DOI `10.5281/zenodo.23879414` so the title reads:  
+Archived on Zenodo under version 3.0.0 DOI `https://doi.org/10.5281/zenodo.25410074` (all versions concept DOI `https://doi.org/10.5281/zenodo.23879414`), containing all 28 `supplementary_data/*.csv` files (including `lmm_inputs.csv`), `table1_verification_log.txt`, `scripts/verify_table1_stats.py`, `src/eval_diagnostics.py`, `README_REPRODUCIBILITY.md`, and `Supplementary_Material.pdf` for:  
 ***Timestamp Ties in Neural Sequential Recommendation: Diagnosis and Exact-Invariance Remedies***.

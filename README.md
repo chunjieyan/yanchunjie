@@ -7,8 +7,9 @@ Official reproducible codebase, frozen split contracts, machine-readable experim
 > *School of Information Engineering & Hebei Key Laboratory of Smart City Perception and Intelligent Computing, Hebei University of Architecture, Zhangjiakou 075000, China*  
 > \*Corresponding author: `fjj1960@hebiace.edu.cn`
 
-- **Code repository:** <https://github.com/chunjieyan/yanchunjie>
-- **Zenodo archive (concept DOI, `v3.0.0` release):** <https://doi.org/10.5281/zenodo.23879414>
+- **Code repository:** <https://github.com/chunjieyan/yanchunjie> (`v3.0.0`)
+- **Zenodo archive (`v3.0.0` version DOI):** <https://doi.org/10.5281/zenodo.25410074>
+- **Zenodo archive (all versions, concept DOI):** <https://doi.org/10.5281/zenodo.23879414>
 
 ---
 
@@ -70,4 +71,4 @@ Official reproducible codebase, frozen split contracts, machine-readable experim
 
 ## License & Citation
 
-This repository is released for academic reproducibility alongside the manuscript. Raw third-party datasets and model checkpoints are excluded under provider terms; SHA-256 dataset contracts and complete aggregate CSV results are included. If you use this code or diagnostic protocol, please cite the paper and Zenodo archive (`https://doi.org/10.5281/zenodo.23879414`, `v3.0.0`).
+This repository is released for academic reproducibility alongside the manuscript. Raw third-party datasets and model checkpoints are excluded under provider terms; SHA-256 dataset contracts and complete aggregate CSV results are included. If you use this code or diagnostic protocol, please cite the paper and Zenodo archive (`https://doi.org/10.5281/zenodo.25410074`, `v3.0.0`; all versions: `https://doi.org/10.5281/zenodo.23879414`).

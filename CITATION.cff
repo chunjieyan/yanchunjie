@@ -4,7 +4,7 @@ type: software
 title: "Timestamp Ties in Neural Sequential Recommendation: Diagnosis and Exact-Invariance Remedies"
 version: "3.0.0"
 date-released: "2026-12-19"
-doi: "10.5281/zenodo.23879414"
+doi: "10.5281/zenodo.25410074"
 repository-code: "https://github.com/chunjieyan/yanchunjie"
 license: MIT
 authors:
