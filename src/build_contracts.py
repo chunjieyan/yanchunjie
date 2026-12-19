@@ -72,7 +72,7 @@ def build_contracts(data_root: Path, project_root: Path) -> dict:
     map_dir.mkdir(parents=True, exist_ok=True)
 
     contracts = {
-        "version": "kais_revision_v2_contracts",
+        "version": "v3_dataset_contracts",
         "training_seeds": [42, 2026, 3407],
         "permutation_seeds": [101, 202, 303, 404, 505],
         "datasets": {},
