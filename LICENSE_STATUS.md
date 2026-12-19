@@ -1,7 +1,5 @@
 # Source distribution terms
 
-The public repository owner added an MIT `LICENSE`, copyright (c) 2026 chunjieyan. This package retains that license exactly as found in public commit 40bf70113553489d51581225a4953c76a18b8332, checked on 2 November 2026. The previous local-candidate statement that no original-project license had been selected is superseded by the observed public license.
+This repository is distributed under the MIT `LICENSE`, copyright (c) 2026 chunjieyan.
 
-The pinned RecBole-TRM attribution and its MIT notice remain separately preserved in `third_party/` and the original adapted source files. Provider terms govern the benchmark datasets; fonts, publisher styles, manuscript material and third-party components can have separate rights holders and terms. No complete raw benchmark dataset, model checkpoint, full user-prediction panel, proprietary font or Python runtime is distributed here.
-
-The single Fig. 1 input preserves the published illustrative example and associated product metadata, dates and recorded output ranks/lists required to redraw that figure. It is not a complete interaction or prediction panel.
+The pinned RecBole-TRM attribution and its MIT notice remain separately preserved in `third_party/` and the adapted time-aware model code. Provider terms govern the public benchmark datasets (MovieLens-1M, Amazon 2014, and UCI Online Retail); raw datasets and fitted model checkpoints are excluded from this repository, while SHA-256 dataset contracts and aggregate result CSVs are included.

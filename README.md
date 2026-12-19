@@ -1,84 +1,73 @@
-# Prediction sensitivity to timestamp ties in sequential recommendation (v2.0.0)
+# Timestamp Ties in Neural Sequential Recommendation: Diagnosis and Exact-Invariance Remedies
 
-[![Zenodo Concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.23879414-blue)](https://doi.org/10.5281/zenodo.23879414)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Official reproducible codebase, frozen split contracts, machine-readable experimental logs, and LaTeX manuscript sources for:
 
-Official source code, frozen dataset/split manifests, bit-exact invariance tests, complete 216-model aggregate records, and manuscript figure/table reproduction scripts for the substantially revised *Knowledge and Information Systems* (KAIS) manuscript:
+> **Timestamp Ties in Neural Sequential Recommendation: Diagnosis and Exact-Invariance Remedies**  
+> Chunjie Yan, Jingjing Fan\*  
+> *School of Information Engineering & Hebei Key Laboratory of Smart City Perception and Intelligent Computing, Hebei University of Architecture, Zhangjiakou 075000, China*  
+> \*Corresponding author: `fjj1960@hebiace.edu.cn`
 
-> **Prediction sensitivity to timestamp ties in sequential recommendation**  
-> Chunjie Yan, Jingjing Fan*, Yunan Zhang, Yanxiao Liu, and Wenna Zhang  
-> School of Information Engineering & Hebei Key Laboratory of Smart City Perception and Intelligent Computing, Hebei University of Architecture, China
-
-- **Public GitHub repository:** https://github.com/chunjieyan/yanchunjie
-- **Zenodo all-version concept DOI:** https://doi.org/10.5281/zenodo.23879414 (resolves to the latest published version while retaining v1.0.x permanently)
-- **License:** MIT License (`LICENSE`); the pinned RecBole-TRM time-aware adaptation retains its upstream MIT notice in `third_party/`.
+- **Code repository:** <https://github.com/chunjieyan/yanchunjie>
+- **Zenodo archive (concept DOI, `v3.0.0` release):** <https://doi.org/10.5281/zenodo.23879414>
 
 ---
 
-## What is New in Version 2.0.0 (KAIS Major Revision)
+## Experimental Scale & Key Summary
 
-Version 2.0.0 preserves **100% of the v1.0.1 legacy archive** (`legacy_sources/`, `aggregates/`, `provenance/`, `config/`, `data_manifest/`, `third_party/`) untouched and adds the complete Revision 2.0 experimental framework under **`rev2/`**, expanding the study from 42 to **216 independently fitted models** (72 dataset × backbone × pooling configurations × 3 training seeds, 0 failures, 0 invariance violations):
-
-1. **Eight-Backbone / Seven-Paradigm Sensitivity Audit (All 4 Datasets × 3 Seeds):**
-   - `SASRec` (ICDM'18), `TiSASRec` (WSDM'20, completed on Sports & Toys), `GRU4Rec` (ICLR'16 / CIKM'18), `FMLP-Rec` (WWW'22), `BSARec` (AAAI'24), `LRURec` (WSDM'24), `LSAB` (ACM TKDD'24), and `TiCoSeRec` (IEEE TKDE'24), all under matched capacity (`d=64`, `L=50`, 2 blocks/heads, dropout `0.2`, Adam `lr=1e-3`, full-item cross-entropy, seeds `42 / 2026 / 3407`).
-   - Prominent **Warm-target NDCG@10** reporting alongside complete strict full-catalogue evaluation.
-2. **Cross-Backbone Plug-In Generality of LBSP (20 Backbone–Dataset Pairs):**
-   - Parameter-free `LBSP-Mean` attached to `SASRec`, `TiSASRec`, `GRU4Rec`, `BSARec`, and `TiCoSeRec` across MovieLens-1M, Beauty, Sports, and Toys: **100.0% last-bucket Top-10 overlap and 0.0% hit flips across all 20 pairs**, **20/20 affected-user NDCG@10 gains**, **18/20 complete-panel gains** (0 significant losses), **#1 overall model on 4/4 datasets**, and **85–93% spillover reduction in all-bucket jitter**.
-3. **Pooling-Operator Ablations & Global All-Bucket Invariance (ABSP):**
-   - Direct comparison of `Mean`, `Max`, attention-based `PMA` (Set Transformer), and cardinality-aware `DeepSets` (`+log(1+|B|)`) on SASRec, plus global `ABSP-Mean` achieving **100.0% overlap / 0.00% hit flips under both last-bucket and all-bucket permutations** (which affect 81.7–97.8% of strict test users) with 0 extra parameters.
-4. **Unified Single-RTX-4090 Cost Profiling:**
-   - All 72 seed-42 configurations benchmarked sequentially on one NVIDIA GeForce RTX 4090 GPU (`rev2/results/unified_cost_profile.csv`).
+- **5 benchmarks (50 SHA-256-frozen contract files):** MovieLens-1M (second grain), Amazon Beauty / Sports / Toys (day grain), and UCI Online Retail (simultaneous-checkout invoice-minute grain, 5-core with $\ge 3$ distinct invoice timestamps per user, `197,286` events, `1,883` users, `3,001` items).
+- **10 neural sequential backbones:** SASRec, TiSASRec, GRU4Rec, FMLP-Rec, BSARec, LRURec, LSAB, TiCoSeRec, TiM4Rec, and ReaRec.
+- **633 completed neural checkpoints** (`374` invariant + `259` non-invariant):
+  - Core multi-backbone suite: `264` checkpoints (`132` invariant, `B1`: PyTorch `2.4.x`, exact string not logged).
+  - Extended suite I (`R1–R6`): `257` checkpoints (`170` invariant, `B2`: `2.5.1+cu124` [130] and `B3`: `2.13.0+cu132` [127]).
+  - Extended suite II (`R7–R9`): `112` checkpoints (`72` invariant, `B3`: `2.13.0+cu132`, RTX 4090, driver `595.71.05`).
+- **Exact-invariance verification:** All `374/374` invariant checkpoints achieve `100.0%` post-truncation last-bucket Top-10 overlap and `0.0%` hit flips across five sealed permutations (`0` violations); all `18/18` all-bucket-invariant checkpoints (`12` `ABSP-Mean` + `6` `AB-TiedPos`) also achieve `100.0%` all-bucket overlap.
+- **Four zero-parameter remedies:** `ID-Canon` / `Shuffle+Canon` (canonical intra-bucket sorting, optional training-time GPU bucket shuffling), `LB-TiedPos` / `AB-TiedPos` (tied positional indices), and `LBSP-Mean` / `ABSP-Mean` (deterministic set pooling).
 
 ---
 
-## Repository Directory Map
+## Repository Structure
 
-| Path | Scope | Contents |
-| :--- | :--- | :--- |
-| `rev2/src/` | **v2.0.0** | Unified 8-backbone PyTorch framework (`models.py`), deterministic set-pooling front-ends (`pooling.py`), frozen protocol & all-bucket evaluator (`protocol.py`), GPU-vectorized trainer (`train_eval.py`), legacy 42-checkpoint read-only evaluator (`eval_legacy_checkpoints.py`), multi-worker suite runner (`run_suite.py`), unified cost profiler (`benchmark_costs.py`), statistical aggregator (`aggregate_results.py`) |
-| `rev2/tests/` | **v2.0.0** | Bit-exact permutation invariance (`diff=0.0`), parallel LRU scan vs. sequential recurrence, causal GRU gather vs. `pack_padded_sequence`, legacy checkpoint compatibility (`test_smoke_all_models.py`, `test_legacy_compat.py`) |
-| `rev2/manifests/` | **v2.0.0** | Frozen SHA-256 dataset & split contracts (`dataset_contracts.json`), exact frozen item-ID bijections (`item_maps/*.csv`), and 42 legacy checkpoint index (`legacy_42_checkpoints.json`) |
-| `rev2/results/` | **v2.0.0** | Complete unrounded 216-model CSV ledgers (`master_summary.csv`, `paired_contrasts.csv`, `suite_ledger.csv`, `unified_cost_profile.csv`) |
-| `rev2/manuscript_reproduction/` | **v2.0.0** | Self-contained scripts (`build_rev2_tables.py`, `build_rev2_figures.py`, `audit_manuscript.py`, `paper_style.py`), generated LaTeX tables (`tables/*.tex`), vector PDF figures (`figures/Fig1.pdf`–`Fig11.pdf`), and verified 63-entry `references.bib` |
-| `rev2/scripts/` | **v2.0.0** | Reproducible Linux/AutoDL launchers (`run_existing_server.sh`, `run_autodl.sh`) and `requirements.txt` |
-| `legacy_sources/` | v1.0.1 | Preserved unmodified v1.0.x training, split, perturbation, and evaluation scripts (403 indexed files + 46 JSON records) |
-| `aggregates/`, `config/`, `data_manifest/`, `provenance/`, `third_party/`, `tools/` | v1.0.1 | Original v1.0.1 42-model provenance, data acquisition proofs, and RecBole-TRM MIT license notice |
+| Path | Description |
+| --- | --- |
+| `src/` | Pure PyTorch + NumPy training, evaluation, and diagnostic framework (`pooling.py`, `models.py`, `protocol.py`, `train_eval.py`, `freeze_onlineretail.py`, `run_*suite.py`, `eval_*diagnostics.py`, `benchmark_costs.py`). |
+| `manifests/` | Frozen `dataset_contracts.json` (SHA-256 digests and exact split counts for all 5 benchmarks) and 1-indexed `item_id_map.csv` bijections. |
+| `tests/` | Unit tests for bit-exact tie invariance (`lbsp_*`, `absp_*`, `lb_tied_pos`, `ab_tied_pos`), GPU bucket shuffling, and dataset contract checks. |
+| `manuscript_neurocomputing/` | Manuscript LaTeX source (`main.tex`, `references.bib`, `tables/`, `figures/`), standalone `Supplementary_Material.pdf` / `.tex`, `Highlights.txt`, and `README_REPRODUCIBILITY.md`. |
+| `manuscript_neurocomputing/supplementary_data/` | 28 machine-readable CSV result tables (including the 633-checkpoint ledger and 105-row LMM input matrix `lmm_inputs.csv` [84 `vs_Control` + 21 `vs_IDCanon_ML1M`]) and `table1_verification_log.txt` (50/50 SHA-256 + 78 unique Online Retail checkpoint audit). |
+| `manuscript_neurocomputing/scripts/` | Reproducible table/figure builders, `verify_table1_stats.py`, `audit_manuscript.py`, and `pack_elsevier_em.py`. |
 
-> **Data & Weight Policy:** Raw MovieLens-1M and Amazon 2014 interaction files and fitted `.pt` model checkpoints are not redistributed due to dataset provider terms and archive size limits. Acquire MovieLens-1M from [GroupLens](https://grouplens.org/datasets/movielens/1m/) and Amazon 2014 5-core subsets from [McAuley Lab](https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html) (see `data_manifest/README.md`).
+> For the complete table-by-table and figure-by-figure mapping from `supplementary_data/*.csv` to the manuscript and supplementary material, see [`manuscript_neurocomputing/README_REPRODUCIBILITY.md`](manuscript_neurocomputing/README_REPRODUCIBILITY.md).
 
 ---
 
-## Quick Verification Commands
+## Quick Verification
 
-### 1. Bit-Exact Invariance & Architectural Smoke Tests (CPU or GPU, no raw data required)
-```bash
-pip install -r rev2/scripts/requirements.txt
-python rev2/tests/test_smoke_all_models.py
-```
+1. **Verify Table 1 statistics, SHA-256 contracts, and completed Online Retail runs** (read-only):
+   ```bash
+   python manuscript_neurocomputing/scripts/verify_table1_stats.py \
+       --out manuscript_neurocomputing/supplementary_data/table1_verification_log.txt
+   ```
+   Pass `--core-data-root <path-to-core-processed>` to additionally re-hash all 40 MovieLens-1M and Amazon frozen CSV files (50/50 total).
 
-### 2. Rebuild All Revision 2.0 LaTeX Tables & Vector PDF Figures (CPU only, no raw data required)
-```bash
-python rev2/manuscript_reproduction/scripts/build_rev2_tables.py
-python rev2/manuscript_reproduction/scripts/build_rev2_figures.py
-```
+2. **Freeze UCI Online Retail from the official UCI archive** (`online_retail_uci.zip`, UCI ML Repository ID 352):
+   ```bash
+   python src/freeze_onlineretail.py
+   ```
 
-### 3. Run the Full 216-Model Suite on a Single RTX 4090 GPU (with frozen splits in place)
-```bash
-# Reusing the 42 frozen legacy checkpoints (174 new models + 42 read-only evaluations + cost profiling):
-WORKERS=3 bash rev2/scripts/run_existing_server.sh all
+3. **Run unit tests for exact invariance and dataset contracts:**
+   ```bash
+   python tests/test_smoke_all_models.py
+   ```
 
-# Or full from-scratch 216-model execution:
-bash rev2/scripts/run_autodl.sh all
-```
-
-### 4. Legacy v1.0.1 Offline Integrity Checks (preserved)
-```bash
-python tools/validate_release.py
-python tests/test_result_contracts.py
-```
+4. **Compile manuscript and supplementary material:**
+   ```powershell
+   cd manuscript_neurocomputing
+   powershell -ExecutionPolicy Bypass -File compile.ps1 -Target main
+   powershell -ExecutionPolicy Bypass -File compile.ps1 -Target Supplementary_Material
+   ```
 
 ---
 
-## Environment
-- **Tested Hardware:** Single NVIDIA GeForce RTX 4090 (24 GB VRAM), Linux x86-64
-- **Software Stack:** Python 3.10, PyTorch 2.13.0+cu132, NumPy 2.2+, Matplotlib 3.10+ (zero `pandas` or `RecBole` runtime dependency required for `rev2/src/`)
+## License & Citation
+
+This repository is released for academic reproducibility alongside the manuscript. Raw third-party datasets and model checkpoints are excluded under provider terms; SHA-256 dataset contracts and complete aggregate CSV results are included. If you use this code or diagnostic protocol, please cite the paper and Zenodo archive (`https://doi.org/10.5281/zenodo.23879414`, `v3.0.0`).

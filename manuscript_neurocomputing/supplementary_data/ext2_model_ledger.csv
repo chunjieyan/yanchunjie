@@ -1,0 +1,11 @@
+suite,category,folder,datasets,backbones,n_models
+Core Multi-Backbone Suite,10 Unpooled Backbones (4 datasets x 3 seeds),core_264,ML-1M; Beauty; Sports; Toys,10 architectures,120
+Core Multi-Backbone Suite,SASRec Unpooled Shuffle Reference (4 datasets x 3 seeds),core_264,ML-1M; Beauty; Sports; Toys,SASRec,12
+Core Multi-Backbone Suite,7 Backbones + LBSP-Mean (4 datasets x 3 seeds),core_264,ML-1M; Beauty; Sports; Toys,7 architectures,84
+Core Multi-Backbone Suite,"SASRec Pooling Ablations (Max/Attn/DeepSets/ABSP, 4x3)",core_264,ML-1M; Beauty; Sports; Toys,SASRec,48
+Extended Revision Suite,Invariance Paradigms \& 5-Seed / 28-Pair \texttt{ID-Canon} Suite,R1_m1_baselines,Beauty; ML-1M; Online Retail; Sports; Toys,BSARec; GRU4Rec; ReaRec; SASRec; TiCoSeRec; TiM4Rec; TiSASRec,116
+Extended Revision Suite,Cross-Bucket Training Ablation (Beauty \texttt{SASRec} \& \texttt{TiM4Rec}),R2_m3_strict,Beauty,SASRec; TiM4Rec,24
+Extended Revision Suite,Beauty 2$\times$2 Validation Grid \& ML-1M $L{=}200$,R3_m6_tuning_l200,Beauty; ML-1M,GRU4Rec; SASRec,30
+Extended Revision Suite,UCI Online Retail (4 Families) \& ML-1M Coarsening Retraining,R4_m7_retail_grain,ML-1M; Online Retail,BSARec; GRU4Rec; SASRec; TiM4Rec,57
+Extended Revision Suite,Mechanism Probe \& Cross-Seed Reference Checkpoints,R5_refs_m8,Beauty; ML-1M; Sports; Toys,BSARec; FMLP-Rec; GRU4Rec; TiSASRec,12
+Extended Revision Suite,Whole-Bucket Truncation Validation (ML-1M \& Online Retail),R6_whole_bucket_trunc,ML-1M; Online Retail,SASRec; TiM4Rec,18

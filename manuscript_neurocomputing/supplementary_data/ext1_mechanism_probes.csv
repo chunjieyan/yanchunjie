@@ -1,0 +1,15 @@
+dataset,backbone,n_seeds,attn_l1_asymmetry_ratio,attn_l1_early_bm_mean,attn_l1_last_pos,attn_l2_asymmetry_ratio,attn_l2_bm_total_mass,attn_l2_early_bm_mean,attn_l2_last_pos,grad_bm_share_in_seq,grad_last_pos_share_in_bm,grad_last_vs_early_bm_ratio,n_multi_users_probed,freq_high_gain_mean,freq_low_gain_mean,freq_low_to_high_ratio,bsarec_lowpass_weight_share,bsarec_mean_beta_highpass
+ml1m,sasrec,3,0.2351,0.1764,0.0418,0.3899,0.3092,0.1727,0.0672,0.301,0.5871,2.0239,167.0,,,,,
+ml1m,tim4rec,3,,,,,,,,0.3009,0.5751,1.9217,167.0,,,,,
+ml1m,fmlprec,1,,,,,,,,0.2985,0.567,1.8275,167.0,0.5907,0.6323,1.0703,,
+ml1m,gru4rec,1,,,,,,,,0.2436,0.4643,1.2177,167.0,,,,,
+beauty,sasrec,3,0.5272,0.1343,0.0708,0.4723,0.3618,0.1526,0.0721,0.654,0.816,8.4984,949.0,,,,,
+beauty,tisasrec,1,,,,,,,,0.6416,0.8397,10.7282,949.0,,,,,
+beauty,tim4rec,3,,,,,,,,0.6286,0.7142,4.3102,949.0,,,,,
+beauty,bsarec,1,,,,,,,,0.6081,0.6838,3.6935,949.0,,,,0.9995,0.0005
+beauty,fmlprec,1,,,,,,,,0.6402,0.6511,3.0452,949.0,0.1477,0.2128,1.4409,,
+beauty,gru4rec,1,,,,,,,,0.4615,0.4308,1.172,949.0,,,,,
+onlineretail,sasrec,3,0.6204,0.0572,0.0352,0.3483,0.6414,0.0768,0.0264,0.6813,0.5603,13.2291,1000.0,,,,,
+onlineretail,tim4rec,3,,,,,,,,0.6995,0.4344,6.993,1000.0,,,,,
+onlineretail,bsarec,3,,,,,,,,0.6352,0.5215,10.5507,1000.0,,,,0.9253,0.0807
+onlineretail,gru4rec,3,,,,,,,,0.7093,0.3879,6.0519,1000.0,,,,,

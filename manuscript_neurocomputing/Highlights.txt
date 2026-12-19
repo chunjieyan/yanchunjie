@@ -1,0 +1,5 @@
+- Arbitrary tie-breaking of same-timestamp events flips Top-10 lists of fixed models
+- Unpooled Top-10 overlap drops to 24.0-79.6% across five benchmarks and ten backbones
+- Swap tests show the arbitrary final slot, not earlier tied slots, drives turnover
+- Four zero-parameter remedies guarantee 100% invariance with distinct trade-offs
+- Accuracy effects are dataset-dependent and secondary to exact invariance

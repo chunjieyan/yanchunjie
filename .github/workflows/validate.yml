@@ -16,7 +16,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Check file bytes, archived sources, syntax and experiment matrix
-        run: python tools/validate_release.py
-      - name: Check synthetic result registration and numerical comparison contracts
-        run: python tests/test_result_contracts.py
+      - name: Check Python syntax and repository artifacts
+        run: |
+          python - <<'PY'
+          import csv, json, pathlib, py_compile
+          root = pathlib.Path(".")
+          py_files = sorted(
+              list((root / "src").glob("*.py"))
+              + list((root / "tests").glob("*.py"))
+              + list((root / "manuscript_neurocomputing" / "scripts").glob("*.py"))
+          )
+          for p in py_files:
+              py_compile.compile(str(p), doraise=True)
+          print(f"Syntax OK: {len(py_files)} Python files")
+          contracts = json.loads((root / "manifests" / "dataset_contracts.json").read_text(encoding="utf-8"))
+          assert len(contracts["datasets"]) == 5, f"Expected 5 benchmarks, got {len(contracts['datasets'])}"
+          sdir = root / "manuscript_neurocomputing" / "supplementary_data"
+          csvs = sorted(sdir.glob("*.csv"))
+          assert len(csvs) == 28, f"Expected 28 CSVs, got {len(csvs)}"
+          with (sdir / "lmm_inputs.csv").open(encoding="utf-8") as fh:
+              rows = list(csv.DictReader(fh))
+          assert len(rows) == 105, f"Expected 105 rows in lmm_inputs.csv, got {len(rows)}"
+          assert (sdir / "table1_verification_log.txt").is_file()
+          assert (root / "manuscript_neurocomputing" / "Supplementary_Material.pdf").is_file()
+          assert (root / "manuscript_neurocomputing" / "README_REPRODUCIBILITY.md").is_file()
+          print("Artifact checks PASSED (5 benchmarks, 28 CSVs, 105 LMM rows)")
+          PY

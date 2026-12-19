@@ -1,0 +1,68 @@
+Table 1 & Dataset Contract Verification Log
+Contract manifest : manifests/dataset_contracts.json
+
+==============================================================================
+1. UCI ONLINE RETAIL SHA-256 CONTRACT VERIFICATION (10 frozen files)
+==============================================================================
+  [PASS] item_map         2037f937b9bc8fdb23e28816af1cfb13a5c0a78fa71e771e790427cff5544c7b
+  [PASS] event_source     302440b5f903e8ec3eefaca72efa3a573af63059adf9ae66c750afebbb34039e
+  [PASS] train            0ffab3fb9033f55b73af95f46572ba50d228910e0a0b8aaf01e6a0fa781a018c
+  [PASS] val              a256b098f43605a4de1f56ad81c99e34c23d115f48f8b551e6b2f6cc29ef156e
+  [PASS] test             21bc4d3e31861e5122c450be75de8e8530be7d2d27a14288d86168f1a3ddb90b
+  [PASS] perm_seed101     2c1ee30417a624d01311d9f8e2f35b2f23c9a8eeff7b8fbda640e43b27b2520b
+  [PASS] perm_seed202     52d7d96872b9554851fd540a13b012f575172551232a909005835ba2d40cfe10
+  [PASS] perm_seed303     c227cfe4fd6f4495857610831a536ca2491a2140bf10d8e3b4a33d9bdc15bdb9
+  [PASS] perm_seed404     084ab8744093d951cc0e4f29f9af81ba99b4d8bfd039c3540e3e25c94dc48ab0
+  [PASS] perm_seed505     0b4603b0aa48bf5d9df7a5e72ca9f48588b24fc829195cef037db5216a377fc8
+
+==============================================================================
+2. UCI ONLINE RETAIL TABLE 1 RECOMPUTATION FROM FROZEN CSV FILES
+==============================================================================
+  [PASS] Filtered events (file_order.csv)      :   197286 (expected 197286)
+  [PASS] Filtered users                        :     1883 (expected 1883)
+  [PASS] Filtered items (file_order.csv)       :     3001 (expected 3001)
+  [PASS] Item map rows                         :     3001 (expected 3001)
+  [PASS] Train rows                            :   142608 (expected 142608)
+  [PASS] Trainable users (>=2 train events)    :     1868 (expected 1868)
+  [PASS] Train positions                       :   140725 (expected 140725)
+  [PASS] Validation N                          :     1883 (expected 1883)
+  [PASS] Test N                                :     1883 (expected 1883)
+  [PASS] Warm test targets                     :     1874 (expected 1874)
+  [PASS] Cold test targets                     :        9 (expected 9)
+  [PASS] Cold catalogue items (3001 - train)   :        6 (expected 6)
+  [PASS] Deterministic |B_m|>=2 (LB multi)     :     1703 (expected 1703)
+  [PASS] 5-draw LB-Aff users                   :     1688 (expected 1688)
+  [PASS] 5-draw warm LB-Aff users              :     1679 (expected 1679)
+  [PASS] Deterministic any-multi-bucket        :     1880 (expected 1880)
+  [PASS] 5-draw AB-Aff users (allbucket_seed)  :     1880 (expected 1880)
+  [PASS] Spillover-only (|B_m|=1, 5-draw AB)   :      177 (expected 177)
+  [INFO] Tied target share (final inv >=2)    : 1649/1883 = 87.57% (Table 1: 87.6%)
+  [INFO] Mean final invoice size (all/tied)   : 13.71 / 15.52 (Table 1 footnote: 13.71)
+  [INFO] Multi-event last bucket share        : 1703/1883 = 90.44% (Table 1: 90.4%)
+  [INFO] Mean |B_m| (overall / given |B_m|>=2): 14.36 / 15.77 (Table 1 footnote: 14.36 / 15.77)
+  [INFO] Cold target share                    : 9/1883 = 0.48% (Table 1: 0.5%)
+  [INFO] Train distinct items                 : 2995
+
+==============================================================================
+3. COMPLETED ONLINE RETAIL RUN AUDIT (metrics.json across archived output suites)
+==============================================================================
+  [PASS] Audited 78 unique completed (suite, run) dirs (+ 22 identical archival copies = 100 metrics.json files across archived output suites); mismatches=0
+         Every file satisfies num_items=3001, train_positions_all=140725,
+         complete.samples=1883, warm.samples=1874, cold.samples=9.
+
+==============================================================================
+4. ALL FIVE BENCHMARKS CONTRACT EXPECTED VALUES (manifests/dataset_contracts.json)
+==============================================================================
+  ml1m         | items= 3416 | train_pos=794289 | val= 752 | test= 945 | warm= 940 | lb_aff= 163 | any_multi= 929
+    [PASS] ml1m core SHA-256 verified: 10/10
+  beauty       | items=12101 | train_pos=138167 | val=2856 | test=2966 | warm=2037 | lb_aff= 922 | any_multi=2464
+    [PASS] beauty core SHA-256 verified: 10/10
+  sports       | items=18357 | train_pos=204047 | val=4082 | test=4659 | warm=4020 | lb_aff=1624 | any_multi=3909
+    [PASS] sports core SHA-256 verified: 10/10
+  toys         | items=11924 | train_pos=116686 | val=1939 | test=2547 | warm=1740 | lb_aff= 842 | any_multi=2169
+    [PASS] toys core SHA-256 verified: 10/10
+  onlineretail | items= 3001 | train_pos=140725 | val=1883 | test=1883 | warm=1874 | lb_aff=1688 | any_multi=1880
+
+==============================================================================
+OVERALL STATUS: ALL CHECKS PASSED
+==============================================================================

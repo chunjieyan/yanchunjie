@@ -1,0 +1,11 @@
+gpu,dataset,method,backbone,pooling,train_shuffle,n_trials,num_params,train_epoch_mean_s,train_epoch_sd_s,train_epoch_median_s,train_epoch_iqr_s,train_delta_vs_ctrl_pct,train_peak_vram_mib,infer_ms_per_user_mean,infer_ms_per_user_sd,infer_ms_per_user_median,infer_ms_per_user_iqr,infer_delta_vs_ctrl_pct,infer_peak_vram_mib
+NVIDIA GeForce RTX 4090,ml1m,Control,sasrec,none,0,5,321984,29.5396,0.6487,29.3367,0.3417,0.0,579.94,0.00546,0.00044,0.00521,0.00033,0.0,303.68
+NVIDIA GeForce RTX 4090,ml1m,ID-Canon,sasrec,lbsp_canon,0,5,321984,29.5812,0.2199,29.4744,0.1231,0.14,579.94,0.00523,2e-05,0.00523,3e-05,-4.26,303.68
+NVIDIA GeForce RTX 4090,ml1m,Shuffle,sasrec,none,1,5,321984,32.6691,0.916,32.9745,1.2908,10.59,1191.98,0.00519,7e-05,0.0052,4e-05,-4.9,610.72
+NVIDIA GeForce RTX 4090,ml1m,Shuffle+Canon,sasrec,lbsp_canon,1,5,321984,33.3979,1.3373,33.0277,1.3581,13.06,1191.98,0.00522,2e-05,0.00523,1e-05,-4.31,610.72
+NVIDIA GeForce RTX 4090,ml1m,LBSP-Mean,sasrec,lbsp_mean,0,5,321984,33.2582,1.6627,32.8756,3.0466,12.59,582.53,0.00649,0.00052,0.00626,5e-05,18.82,307.67
+NVIDIA GeForce RTX 4090,beauty,Control,sasrec,none,0,5,877824,5.342,0.1766,5.3252,0.2812,0.0,205.44,0.00538,0.00057,0.00509,0.00106,0.0,130.63
+NVIDIA GeForce RTX 4090,beauty,ID-Canon,sasrec,lbsp_canon,0,5,877824,5.1168,0.1609,5.0933,0.3085,-4.22,205.44,0.00516,0.00047,0.00494,0.00011,-4.1,130.63
+NVIDIA GeForce RTX 4090,beauty,Shuffle,sasrec,none,1,5,877824,5.877,0.3958,5.8846,0.5218,10.01,313.05,0.00494,4e-05,0.00492,1e-05,-8.19,183.84
+NVIDIA GeForce RTX 4090,beauty,Shuffle+Canon,sasrec,lbsp_canon,1,5,877824,5.5395,0.2042,5.4865,0.1966,3.7,313.05,0.00503,0.0001,0.005,0.00014,-6.56,183.84
+NVIDIA GeForce RTX 4090,beauty,LBSP-Mean,sasrec,lbsp_mean,0,5,877824,5.4832,0.0363,5.4855,0.0308,2.64,210.4,0.00594,6e-05,0.00592,3e-05,10.32,132.45
